@@ -1,16 +1,26 @@
 import { View, Text, StyleSheet } from "react-native";
 import React from "react";
 import WelcomeScreen from "./screens/WelcomeScreen";
+import AddphoneNumber from "./screens/AddphoneNumber";
+import { createStaticNavigation } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-const App = () => {
-  return (
-    <View style={styles.mainContainer}>
-      <WelcomeScreen />
-    </View>
-  );
-};
+const RootStack = createNativeStackNavigator({
+  initialRouteName: "Welcome",
+  screenOptions: {
+    headerShown: false,
+  },
+  screens: {
+    Welcome: WelcomeScreen,
+    AddMobileInfo: AddphoneNumber,
+  },
+});
 
-export default App;
+const Navigation = createStaticNavigation(RootStack);
+
+export default function App() {
+  return <Navigation />;
+}
 
 const styles = StyleSheet.create({
   mainContainer: {

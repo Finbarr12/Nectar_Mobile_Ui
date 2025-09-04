@@ -7,8 +7,10 @@ import {
   TouchableOpacity,
 } from "react-native";
 import React from "react";
+import { useNavigation } from "@react-navigation/native";
 
 const WelcomeScreen = () => {
+  const navigation = useNavigation();
   return (
     <ImageBackground
       source={require("../assets/seller_nectar.png")}
@@ -22,7 +24,10 @@ const WelcomeScreen = () => {
           <Text style={styles.subText}>
             Get your groceries as fast as one hour
           </Text>
-          <TouchableOpacity style={styles.btn}>
+          <TouchableOpacity
+            style={styles.btn}
+            onPress={() => navigation.navigate("AddMobileInfo")}
+          >
             <Text style={styles.btnText}>Get started</Text>
           </TouchableOpacity>
         </View>
