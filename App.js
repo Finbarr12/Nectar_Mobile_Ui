@@ -4,6 +4,7 @@ import WelcomeScreen from "./screens/WelcomeScreen";
 import AddphoneNumber from "./screens/AddphoneNumber";
 import { createStaticNavigation } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import BottomTabNav from "./screens/BottomTabNav";
 
 const RootStack = createNativeStackNavigator({
   initialRouteName: "Welcome",
@@ -13,6 +14,7 @@ const RootStack = createNativeStackNavigator({
   screens: {
     Welcome: WelcomeScreen,
     AddMobileInfo: AddphoneNumber,
+    HomeScreen: BottomTabNav,
   },
 });
 

@@ -43,7 +43,9 @@ const AddphoneNumber = () => {
       </TouchableOpacity>
       <TouchableOpacity
         style={style.facebook}
-        onPress={() => navigation.goBack()}
+        onPress={() =>
+          navigation.navigate("HomeScreen")
+        }
       >
         <View style={style.f1}>
           <Icon name="facebook" size={30} color="white" />
